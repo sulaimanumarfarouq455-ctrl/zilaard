@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zilaard</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f4f4f4;
+}
+
+.box{
+background:white;
+padding:20px;
+margin:20px auto;
+width:350px;
+border-radius:10px;
+}
+
+button{
+padding:10px;
+margin:5px;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+let selectedPlan="";
+
+function signup(){
+document.getElementById("signup").style.display="none";
+document.getElementById("plans").style.display="block";
+}
+
+function choosePlan(plan){
+selectedPlan=plan;
+document.getElementById("plans").style.display="none";
+document.getElementById("categories").style.display="block";
+}
+
+function showPrice(category){
+
+let price="";
+
+if(selectedPlan=="basic"){
+if(category=="investor") price="$5,000 - $50,000";
+if(category=="organization") price="$25 - $50";
+if(category=="mentor") price="$15 - $24";
+if(category=="contractor") price="$50 - $100";
+if(category=="developer") price="$50 - $200";
+}
+
+if(selectedPlan=="pro"){
+if(category=="investor") price="$51,000 - $500,000";
+if(category=="organization") price="$50 - $600";
+if(category=="mentor") price="$25 - $100";
+if(category=="contractor") price="$100 - $2,500";
+if(category=="developer") price="$300 - $1,000";
+}
+
+if(selectedPlan=="premium"){
+if(category=="investor") price="$600,000 - $15,000,000";
+if(category=="organization") price="$600 - $5,000";
+if(category=="mentor") price="$100 - $9,000";
+if(category=="contractor") price="$2,500 - $5,000";
+if(category=="developer") price="$2,000 - $10,000";
+}
+
+document.getElementById("categories").style.display="none";
+document.getElementById("pricePage").style.display="block";
+
+document.getElementById("price").innerText="Price: "+price;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Welcome to Zilaard</h1>
+
+<!-- SIGN UP -->
+
+<div class="box" id="signup">
+
+<h2>Sign Up</h2>
+
+<input type="text" placeholder="Username"><br><br>
+<input type="email" placeholder="Email"><br><br>
+<input type="password" placeholder="Password"><br><br>
+
+<button onclick="signup()">Sign Up</button>
+
+</div>
+
+<!-- PLAN SELECTION -->
+
+<div class="box" id="plans" style="display:none">
+
+<h2>Select Your Plan</h2>
+
+<button onclick="choosePlan('free')">Free User</button>
+<button onclick="choosePlan('basic')">Basic User</button>
+<button onclick="choosePlan('pro')">Pro User</button>
+<button onclick="choosePlan('premium')">Premium User</button>
+
+</div>
+
+<!-- CATEGORY -->
+
+<div class="box" id="categories" style="display:none">
+
+<h2>Select Your Category</h2>
+
+<button onclick="showPrice('investor')">Investor</button>
+<button onclick="showPrice('organization')">Organization</button>
+<button onclick="showPrice('mentor')">Mentor</button>
+<button onclick="showPrice('contractor')">Contractor</button>
+<button onclick="showPrice('developer')">Developer</button>
+
+</div>
+
+<!-- PRICE PAGE -->
+
+<div class="box" id="pricePage" style="display:none">
+
+<h2>Zilaard Membership Price</h2>
+
+<h3 id="price"></h3>
+
+<p>You will have a 3-month free trial. After that you must pay to take the Zilaard qualification exam.</p>
+
+<p>If you score **70% or more**, you can officially start using Zilaard.</p>
+
+</div>
+
+</body>
+</html>
